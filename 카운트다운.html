@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    #count-down {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%,-50%);
+      width: 400px;
+      height: 300px;
+      border: 1px solid #000;
+    }
+  </style>
+</head>
+<body>
+  <div id="count-down"></div>
+
+  <script>
+    // localStorage.clear()
+    let 실행 = (num) => setInterval(function(){
+      let saveTime = localStorage.getItem('time')
+      let time
+      if(saveTime == null) { // 저장된 시간값이 없으면 최초저장
+        localStorage.setItem('time',num)
+        time = localStorage.getItem('time')
+      } else { // 저장된 시간값이 있으면
+        time = localStorage.getItem('time')
+      }
+
+      let hour = Math.floor(time/3600).toString().padStart(2,'0')
+      let min = Math.floor((time%3600) / 60).toString().padStart(2,'0')
+      let sec = (time % 60).toString().padStart(2,'0');
+
+      document.getElementById('count-down').innerHTML = `${hour}시 ${min}분 ${sec}초`;
+      time--
+      localStorage.setItem('time',time)
+
+      if(time < 0) { 
+        clearInterval(실행);
+        document.getElementById('count-down').innerHTML = '끝'
+      }
+
+    },1000)
+
+    실행(18000)
+
+  </script>
+</body>
+</html>
