@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>핀을 누르면 날아가는 지구본</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="flight.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script src="glb/globe-data.js" defer></script>
+  <script src="plane.js" defer></script>
+  <script src="flight.js" defer></script>
+</head>
+<body>
+  <main class="flight">
+    <h1 class="sr-only">핀을 누르면 날아가는 지구본</h1>
+
+    <section class="stage" id="stage" aria-label="돌려볼 수 있는 지구본">
+      <canvas id="canvas"></canvas>
+      <div id="labels" aria-hidden="true"></div>
+      <p class="status" id="status" role="status">지구본을 불러오는 중이에요</p>
+    </section>
+
+    <section class="board" aria-label="비행 고르기">
+      <div class="route">
+        <p class="cities"><b id="from"></b> <span id="arrow" aria-hidden="true">→</span> <b id="city"></b></p>
+        <p class="phase"><span id="phase" role="status"></span> <span id="distance"></span></p>
+      </div>
+      <div class="places" id="places" role="group" aria-label="도착지"></div>
+      <div class="actions">
+        <button type="button" id="skip">바로 도착</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

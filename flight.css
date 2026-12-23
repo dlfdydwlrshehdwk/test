@@ -1,0 +1,140 @@
+:root {
+  --night: #000;
+  --board: #0d0e12;
+  --ink: #f3f4f6;
+  --sub: #a3a8b3;
+  --line: #2c2f38;
+  --red: #fb233b;
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+body {
+  background: var(--night);
+  color: var(--ink);
+  font-family: "Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.flight {
+  display: grid;
+  grid-template-rows: minmax(320px, 1fr) auto;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.stage { position: relative; overflow: hidden; }
+
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.stage canvas:active { cursor: grabbing; }
+.stage canvas.on-pin { cursor: pointer; }
+
+/* 핀을 따라다니는 이름표 */
+.place {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgb(0 0 0 / .62);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.place.hot { background: var(--ink); color: #101116; }
+
+.status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--night);
+  text-align: center;
+  transition: opacity .6s, visibility .6s;
+}
+
+.status.done { opacity: 0; visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .status { transition: none; }
+}
+
+.board {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px 28px;
+  padding: 18px 32px 20px;
+  border-top: 1px solid var(--line);
+  background: var(--board);
+}
+
+.route { min-width: 200px; }
+.cities { font-size: 21px; font-weight: 650; line-height: 1.3; }
+.cities span { color: var(--red); }
+.cities b { font-weight: inherit; }
+.phase { color: var(--sub); font-size: 15px; font-variant-numeric: tabular-nums; }
+
+.places, .actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.places button, .actions button {
+  min-height: 38px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: none;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.places button:hover, .actions button:hover { border-color: var(--ink); }
+.places button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: #101116; }
+.places button[aria-disabled="true"] { cursor: default; }
+.places button[aria-disabled="true"]:not([aria-pressed="true"]) { opacity: .45; }
+.actions button { border-color: #6b7080; }
+.actions button:disabled { opacity: .35; cursor: default; }
+
+@media (max-width: 1000px) {
+  .board { grid-template-columns: 1fr auto; }
+  .places { grid-column: 1 / -1; grid-row: 2; }
+}
+
+@media (max-width: 640px) {
+  .board { gap: 12px; padding: 14px 16px 18px; }
+  .route { min-width: 0; }
+  .cities { font-size: 19px; }
+  .phase { font-size: 14px; }
+  .actions { flex-wrap: nowrap; }
+  .actions button { padding: 6px 8px; font-size: 14px; }
+  .places {
+    flex-wrap: nowrap;
+    margin: 0 -16px;
+    padding: 3px 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .places button, .actions button { min-height: 44px; }
+}
