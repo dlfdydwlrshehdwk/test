@@ -1,0 +1,303 @@
+:root {
+  --night: #0b1230;
+  --board: #0d0e12;
+  --ink: #f3f4f6;
+  --sub: #a3a8b3;
+  --line: #2c2f38;
+  --red: #fb233b;
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+body {
+  background: var(--night);
+  color: var(--ink);
+  font-family: "Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.flight {
+  display: grid;
+  grid-template-rows: minmax(320px, 1fr) auto;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.stage { position: relative; overflow: hidden; }
+
+.stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.stage canvas:active { cursor: grabbing; }
+.stage canvas.on-pin { cursor: pointer; }
+
+/* 핀과 나라를 따라다니는 이름표 */
+.place {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: rgb(0 0 0 / .62);
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.place.hot { z-index: 1; background: var(--ink); color: #101116; }
+
+/* 시대 막대: 선 위의 점을 골라 시대를 옮긴다. */
+.eras {
+  isolation: isolate;
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  padding: 0 8px;
+  border: 1px solid rgb(255 255 255 / .22);
+  border-radius: 8px;
+  background: rgb(13 14 18 / .72);
+}
+.eras label {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  width: 72px;
+  height: 58px;
+  padding-bottom: 7px;
+  color: var(--sub);
+  font-size: 15px;
+  cursor: pointer;
+}
+.eras input {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  border: 3px solid #6b7080;
+  border-radius: 50%;
+  background: var(--board);
+  appearance: none;
+  cursor: inherit;
+}
+.eras input:checked { border-color: #fff; background: #fff; box-shadow: 0 0 0 4px rgb(255 255 255 / .25); }
+.eras label + label::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  right: 50%;
+  width: 100%;
+  height: 2px;
+  background: #6b7080;
+}
+.eras label:has(:checked) { color: var(--ink); font-weight: 650; }
+.eras label:hover { color: var(--ink); }
+.eras label:has(:disabled) { cursor: default; opacity: .55; }
+.eras p {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  padding: 3px 10px;
+  border-radius: 4px;
+  background: rgb(0 0 0 / .62);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+/* 몇 가지 중에 하나 고르기 */
+.pick {
+  display: flex;
+  padding: 3px;
+  border: 1px solid rgb(255 255 255 / .22);
+  border-radius: 8px;
+  background: rgb(13 14 18 / .72);
+}
+.pick label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 72px;
+  min-height: 38px;
+  border-radius: 5px;
+  color: var(--sub);
+  font-size: 15px;
+  cursor: pointer;
+}
+.pick input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: inherit; }
+.pick label:hover { color: var(--ink); }
+.pick label:has(:checked) { background: #f3f4f6; color: #101116; font-weight: 650; }
+.pick label:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 2px; }
+.pick label:has(:disabled) { cursor: default; opacity: .55; }
+.crafts { position: absolute; top: 84px; left: 16px; }
+
+/* 켜고 끄는 버튼 */
+.switch {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid rgb(255 255 255 / .22);
+  border-radius: 8px;
+  background: rgb(13 14 18 / .72);
+  font-size: 15px;
+}
+.switch::after {
+  content: "";
+  width: 34px;
+  height: 20px;
+  border-radius: 10px;
+  background: radial-gradient(circle at 10px 50%, #fff 7px, transparent 7.6px) #59606f;
+}
+.switch[aria-checked="true"]::after { background: radial-gradient(circle at 24px 50%, #101116 7px, transparent 7.6px) #fff; }
+.switch:hover { border-color: #fff; }
+
+/* 시계: 막대를 밀면 하루가 돌아간다. */
+.clock {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  width: 372px;
+  padding: 8px 14px 4px;
+  border: 1px solid rgb(255 255 255 / .22);
+  border-radius: 8px;
+  background: rgb(13 14 18 / .72);
+  font-variant-numeric: tabular-nums;
+}
+.clock p { min-height: 32px; margin-right: 10px; white-space: nowrap; }
+.clock b { font-size: 19px; font-weight: 650; }
+.clock span { margin-left: 6px; color: #c3c7d0; font-size: 14px; }
+.clock button {
+  min-height: 32px;
+  padding: 2px 10px;
+  border: 1px solid #6b7080;
+  border-radius: 6px;
+  background: none;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.clock button:hover { border-color: #fff; }
+.clock input {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 36px;
+  margin: 0;
+  background: none;
+  appearance: none;
+  cursor: grab;
+}
+.clock input:active { cursor: grabbing; }
+.clock input::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: var(--sky); }
+.clock input::-moz-range-track { height: 8px; border-radius: 4px; background: var(--sky); }
+.clock input::-webkit-slider-thumb { width: 22px; height: 22px; margin-top: -7px; border: 3px solid #101116; border-radius: 50%; background: #fff; appearance: none; }
+.clock input::-moz-range-thumb { width: 16px; height: 16px; border: 3px solid #101116; border-radius: 50%; background: #fff; }
+
+.status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--night);
+  text-align: center;
+  transition: opacity .6s, visibility .6s;
+}
+
+.status.done { opacity: 0; visibility: hidden; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .status { transition: none; }
+}
+
+.board {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px 28px;
+  padding: 18px 32px 20px;
+  border-top: 1px solid var(--line);
+  background: var(--board);
+}
+
+.route { min-width: 236px; }
+.cities { font-size: 21px; font-weight: 650; line-height: 1.3; }
+.cities span { color: var(--red); }
+.cities b { font-weight: inherit; }
+.phase { color: var(--sub); font-size: 15px; font-variant-numeric: tabular-nums; }
+
+.places, .actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.places button, .actions > * {
+  min-height: 38px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: none;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.places button:hover, .actions > *:hover { border-color: var(--ink); }
+.places button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: #101116; }
+.places button[aria-disabled="true"] { cursor: default; }
+.places button[aria-disabled="true"]:not([aria-pressed="true"]) { opacity: .45; }
+.actions > * { border-color: #6b7080; }
+.actions > *:disabled { opacity: .35; cursor: default; }
+.down { display: grid; place-items: center; color: inherit; text-decoration: none; }
+
+@media (max-width: 1280px) {
+  .board { gap: 16px 18px; padding-inline: 24px; }
+  .places button { padding-inline: 8px; }
+}
+
+@media (max-width: 1000px) {
+  .board { grid-template-columns: 1fr auto; }
+  .places { grid-column: 1 / -1; grid-row: 2; }
+}
+
+@media (max-width: 640px) {
+  .clock { right: 16px; width: auto; }
+  .clock span { margin-left: 3px; font-size: 13px; }
+  .board { gap: 12px; padding: 14px 16px 18px; }
+  .route { min-width: 0; }
+  .cities { font-size: 19px; }
+  .phase { font-size: 14px; }
+  .actions { flex-wrap: nowrap; }
+  .actions > * { padding: 6px 8px; font-size: 14px; }
+  .places {
+    flex-wrap: nowrap;
+    margin: 0 -16px;
+    padding: 3px 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .places button, .actions > * { min-height: 44px; }
+}

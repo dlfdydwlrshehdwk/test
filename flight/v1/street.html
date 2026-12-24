@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>광화문 거리</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="flight.css">
+  <link rel="stylesheet" href="street.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script src="daylight.js" defer></script>
+  <script src="landmarks.js" defer></script>
+  <script src="countries.js" defer></script>
+  <script src="street-sky.js" defer></script>
+  <script src="street-city.js" defer></script>
+  <script src="street-life.js" defer></script>
+  <script src="street.js" defer></script>
+</head>
+<body>
+  <main class="street">
+    <h1 class="sr-only">서울 광화문 거리</h1>
+    <section class="stage" id="stage" aria-label="걸어볼 수 있는 광화문 거리">
+      <canvas id="canvas"></canvas>
+      <a class="back" id="back" href="flight.html">지구본으로</a>
+      <div class="choices">
+        <fieldset class="pick" id="views">
+          <legend class="sr-only">보는 높이</legend>
+          <label><input type="radio" name="view" value="walk" checked><span>거리에서</span></label>
+          <label><input type="radio" name="view" value="sky"><span>하늘에서</span></label>
+        </fieldset>
+        <fieldset class="pick" id="seasons">
+          <legend class="sr-only">계절</legend>
+          <label><input type="radio" name="season" value="spring"><span>봄</span></label>
+          <label><input type="radio" name="season" value="summer"><span>여름</span></label>
+          <label><input type="radio" name="season" value="autumn"><span>가을</span></label>
+          <label><input type="radio" name="season" value="winter"><span>겨울</span></label>
+        </fieldset>
+      </div>
+      <div class="clock" id="clock" role="group" aria-label="시각">
+        <p><b id="hour"></b> <span id="day"></span></p>
+        <button type="button" id="now" hidden>지금으로</button>
+        <input type="range" id="hours" min="0" max="1430" step="10" aria-label="시간 돌리기">
+      </div>
+      <div class="clock walk" role="group" aria-label="걷기">
+        <p><b>이순신 동상</b><span aria-hidden="true">→</span><b>광화문</b></p>
+        <button type="button" id="stroll">멈추기</button>
+        <input type="range" id="steps" min="0" max="100" value="0" aria-label="걸어간 자리">
+      </div>
+      <p class="status" id="status" role="status">거리를 짓는 중이에요</p>
+    </section>
+  </main>
+</body>
+</html>

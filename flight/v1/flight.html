@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>도착하면 나라가 조립되는 지구본</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="flight.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script src="eras.js" defer></script>
+  <script src="city-lights.js" defer></script>
+  <script src="daylight.js" defer></script>
+  <script src="plane.js" defer></script>
+  <script src="landmarks.js" defer></script>
+  <script src="landmarks-more.js" defer></script>
+  <script src="landmarks-world.js" defer></script>
+  <script src="countries-data.js" defer></script>
+  <script src="countries.js" defer></script>
+  <script src="nature.js" defer></script>
+  <script src="medieval.js" defer></script>
+  <script src="airport.js" defer></script>
+  <script src="sea-routes.js" defer></script>
+  <script src="raft.js" defer></script>
+  <script src="ship.js" defer></script>
+  <script src="cargo.js" defer></script>
+  <script src="voyage.js" defer></script>
+  <script src="earth-data.js" defer></script>
+  <script src="clouds.js" defer></script>
+  <script src="earth.js" defer></script>
+  <script src="flight.js" defer></script>
+</head>
+<body>
+  <main class="flight">
+    <h1 class="sr-only">도착하면 나라가 조립되는 지구본</h1>
+
+    <section class="stage" id="stage" aria-label="돌려볼 수 있는 지구본">
+      <canvas id="canvas"></canvas>
+      <div id="labels" aria-hidden="true"></div>
+      <fieldset class="eras" id="eras">
+        <legend class="sr-only">시대</legend>
+        <label><input type="radio" name="era" value="nature"><span>자연</span></label>
+        <label><input type="radio" name="era" value="medieval"><span>중세</span></label>
+        <label><input type="radio" name="era" value="modern" checked><span>현대</span></label>
+        <p id="eraNote" hidden>이 나라는 바다가 없어서 배가 못 와요</p>
+      </fieldset>
+      <fieldset class="pick crafts" id="crafts">
+        <legend class="sr-only">탈것</legend>
+        <label><input type="radio" name="craft" value="plane" checked><span>비행기</span></label>
+        <label><input type="radio" name="craft" value="cargo"><span>화물선</span></label>
+      </fieldset>
+      <button type="button" class="switch" id="clouds" role="switch" aria-checked="true">구름</button>
+      <div class="clock" id="clock" role="group" aria-label="시각">
+        <p><b id="hour"></b> <span id="day"></span></p>
+        <button type="button" id="now" hidden>지금으로</button>
+        <input type="range" id="hours" min="0" max="1430" step="10" aria-label="시간 돌리기">
+      </div>
+      <p class="status" id="status" role="status">지구본을 불러오는 중이에요</p>
+    </section>
+
+    <section class="board" aria-label="비행 고르기">
+      <div class="route">
+        <p class="cities"><b id="from"></b> <span id="arrow" aria-hidden="true">→</span> <b id="city"></b></p>
+        <p class="phase"><span id="phase" role="status"></span> <span id="distance"></span></p>
+      </div>
+      <div class="places" id="places" role="group" aria-label="도착지"></div>
+      <div class="actions">
+        <button type="button" id="skip">바로 도착</button>
+        <a class="down" id="street" href="street.html" hidden>거리로 내려가기</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

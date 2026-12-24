@@ -1,0 +1,48 @@
+/* 광화문 거리. 바탕 모양은 flight.css를 같이 쓴다. */
+.street { height: 100vh; height: 100dvh; }
+.street .stage { height: 100%; -webkit-user-select: none; user-select: none; }
+
+.back {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding: 6px 16px;
+  border: 1px solid rgb(255 255 255 / .22);
+  border-radius: 8px;
+  background: rgb(13 14 18 / .72);
+  color: var(--ink);
+  font-size: 15px;
+  text-decoration: none;
+}
+.back:hover { border-color: #fff; }
+
+.choices {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.walk { right: 16px; left: auto; }
+.walk p { display: flex; align-items: center; gap: 8px; }
+.walk b { font-size: 15px; font-weight: 600; }
+.walk span { margin: 0; }
+.walk input { --sky: #6b7080; }
+
+@media (max-width: 800px) {
+  .street .clock { left: 16px; width: auto; }
+  .street .clock:not(.walk) { bottom: 112px; }
+  .pick label { min-width: 48px; }
+  #views label { min-width: 70px; }
+}
+
+/* 좁은 화면에서는 고르는 버튼을 '지구본으로' 아래 줄로 내린다. */
+@media (max-width: 560px) {
+  .choices { top: 68px; left: 16px; justify-content: flex-start; }
+}
