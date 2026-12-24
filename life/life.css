@@ -1,0 +1,140 @@
+:root {
+  --ink: #f5f3ec;
+  --sub: #c3c6cc;
+  --panel: rgb(16 20 28 / .74);
+  --line: rgb(255 255 255 / .2);
+  --sun: #ffd45e;
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+body {
+  background: #0b1230;
+  color: var(--ink);
+  font-family: "Pretendard Variable", Pretendard, "Malgun Gothic", sans-serif;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+button { min-height: 44px; font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+.life {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+canvas:active { cursor: grabbing; }
+canvas.over { cursor: pointer; }
+canvas:focus-visible { outline: none; }
+
+/* 시작 화면 */
+.title {
+  position: absolute;
+  top: 50%;
+  left: clamp(24px, 9vw, 140px);
+  width: min(400px, 100% - 48px);
+  transform: translateY(-50%);
+  transition: opacity .5s;
+}
+.title.gone { opacity: 0; pointer-events: none; }
+.title h1 { font-size: clamp(44px, 6.4vw, 84px); font-weight: 800; line-height: 1.1; letter-spacing: -.04em; }
+.title p { margin: 14px 0 36px; color: var(--sub); font-size: 18px; }
+.title h2 { margin-bottom: 10px; font-size: 16px; font-weight: 600; }
+.title .main { width: 100%; margin-bottom: 28px; padding: 13px 18px; font-size: 17px; }
+.homes { display: flex; gap: 8px; }
+.homes button { flex: 1; padding: 12px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); font-size: 16px; font-weight: 600; white-space: nowrap; }
+.homes button:hover { border-color: #fff; }
+
+.main { border: 0; border-radius: 10px; background: var(--sun); color: #2b2107; font-weight: 700; }
+.main:hover { background: #ffe08a; }
+
+/* 나이 */
+.age, .again, .items, .bag ul { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+.age { position: absolute; top: 16px; left: 16px; width: 216px; padding: 12px 16px 13px; }
+.age b { font-size: 24px; font-weight: 700; letter-spacing: -.02em; }
+.age span { margin-left: 4px; color: var(--sub); font-size: 15px; }
+.where { min-height: 21px; margin-top: 8px; color: var(--sub); font-size: 14px; }
+.life-line { height: 5px; margin-top: 6px; border-radius: 3px; background: rgb(255 255 255 / .18); overflow: hidden; }
+.life-line i { display: block; height: 100%; background: var(--sun); transform-origin: left; }
+
+.again { position: absolute; top: 16px; right: 16px; padding: 6px 14px; font-size: 15px; }
+.again:hover { border-color: #fff; }
+
+/* 가방 */
+.bag { position: absolute; bottom: 16px; left: 50%; display: grid; justify-items: center; gap: 8px; transform: translateX(-50%); }
+.bag ul { display: flex; gap: 4px; padding: 6px; list-style: none; }
+.bag li button { position: relative; display: grid; justify-items: center; gap: 1px; width: 66px; padding: 7px 4px 5px; border: 0; border-radius: 7px; background: none; font-size: 13px; }
+.bag li button:hover:not(:disabled) { background: rgb(255 255 255 / .12); }
+.bag li button:disabled { opacity: .45; cursor: default; }
+.bag svg { width: 28px; height: 28px; }
+.bag b { font-size: 15px; }
+.bag > p { color: var(--ink); font-size: 14px; text-shadow: 0 1px 4px rgb(0 0 0 / .8); }
+.bag > p.full { color: var(--sun); font-weight: 700; }
+
+.act { display: flex; align-items: center; gap: 10px; padding: 9px 18px; border: 0; border-radius: 10px; background: #fff; color: #191c22; font-size: 16px; font-weight: 700; }
+.act:hover { background: var(--sun); }
+.act kbd { padding: 1px 7px; border: 1px solid #b9bdc5; border-radius: 5px; font: 500 12px/1.5 inherit; color: #555b66; }
+@media (hover: none) { .act kbd { display: none; } }
+
+/* 떠오르는 글자 */
+#pops { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+#pops span { position: absolute; top: 0; left: 0; }
+#pops b { display: block; padding: 3px 10px; border-radius: 6px; background: rgb(0 0 0 / .62); font-size: 16px; white-space: nowrap; animation: rise 1.3s ease-out forwards; }
+@keyframes rise {
+  0% { opacity: 0; transform: translate(-50%, 0) scale(.7); }
+  15% { opacity: 1; transform: translate(-50%, -14px) scale(1.08); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -58px) scale(1); }
+}
+
+/* 지구 전체를 볼 때 내 자리 */
+.here { position: absolute; top: 0; left: 0; padding: 3px 10px; border-radius: 6px; background: var(--sun); color: #2b2107; font-size: 14px; font-weight: 700; white-space: nowrap; pointer-events: none; }
+.here::after { content: ""; position: absolute; top: 100%; left: 50%; border: 6px solid transparent; border-top-color: var(--sun); transform: translateX(-50%); }
+
+.hint {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  max-width: calc(100% - 32px);
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: rgb(0 0 0 / .68);
+  font-size: 16px;
+  text-align: center;
+  transform: translateX(-50%);
+  opacity: 0;
+  pointer-events: none;
+}
+.hint.on { animation: tell 5s forwards; }
+@keyframes tell { 0% { opacity: 0; } 6%, 88% { opacity: 1; } 100% { opacity: 0; } }
+
+dialog { margin: auto; padding: 24px; border: 1px solid var(--line); border-radius: 14px; background: #171c27; color: var(--ink); }
+dialog::backdrop { background: rgb(0 0 0 / .55); }
+dialog p { font-size: 18px; font-weight: 600; }
+dialog form { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+dialog button { padding: 8px 18px; border: 1px solid var(--line); border-radius: 10px; background: none; }
+dialog .main { border: 0; background: var(--sun); }
+
+.status { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; background: #0b1230; font-size: 17px; text-align: center; transition: opacity .7s, visibility .7s; }
+.status.done { opacity: 0; visibility: hidden; }
+
+@media (max-width: 700px) {
+  .title { top: auto; bottom: 32px; left: 24px; transform: none; }
+  .title p { margin: 8px 0 20px; font-size: 16px; }
+  .title .main { margin-bottom: 18px; }
+  .age { width: 178px; padding: 10px 13px; }
+  .age b { font-size: 21px; }
+  .hint { top: 124px; font-size: 15px; width: max-content; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #pops b { animation-name: blink; }
+  @keyframes blink { 0%, 80% { opacity: 1; transform: translate(-50%, -20px); } 100% { opacity: 0; transform: translate(-50%, -20px); } }
+}
